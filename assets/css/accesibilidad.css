@@ -1,0 +1,153 @@
+/* ============================================
+   ACCESIBILIDAD WCAG 2.1 AA - LM Fichajes
+   ============================================ */
+
+/* Skip Link - Saltar al contenido principal */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary, #1e3a5f);
+    color: white;
+    padding: 8px 16px;
+    z-index: 10000;
+    text-decoration: none;
+    font-weight: bold;
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Focus visible mejorado para teclado */
+*:focus {
+    outline: 3px solid var(--info, #3b82f6);
+    outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+    outline: none;
+}
+
+*:focus-visible {
+    outline: 3px solid var(--info, #3b82f6);
+    outline-offset: 2px;
+}
+
+/* Botones con focus visible */
+button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--info, #3b82f6);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+/* Inputs con focus visible */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--info, #3b82f6);
+    outline-offset: 0;
+    border-color: var(--info, #3b82f6);
+}
+
+/* Ocultar visualmente pero accesible para lectores */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Fieldset y Legend accesibles */
+fieldset {
+    border: 1px solid var(--gray-300, #cbd5e1);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+fieldset legend {
+    font-weight: 600;
+    padding: 0 0.5rem;
+    color: var(--primary, #1e3a5f);
+}
+
+/* Labels obligatorios */
+label.required::after {
+    content: " *";
+    color: var(--danger, #ef4444);
+}
+
+/* Mensajes de error accesibles */
+.error-message[role="alert"] {
+    color: var(--danger, #ef4444);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+/* Contraste mínimo 4.5:1 */
+.text-muted {
+    color: #525252 !important; /* Ratio 7:1 sobre blanco */
+}
+
+/* Estados de carga accesibles */
+[aria-busy="true"] {
+    cursor: wait;
+}
+
+/* Indicador de carga con texto alternativo */
+.loading-spinner::before {
+    content: "Cargando...";
+    position: absolute;
+    left: -9999px;
+}
+
+/* Tablas accesibles */
+table[role="grid"] th {
+    font-weight: 600;
+    text-align: left;
+}
+
+table[role="grid"] td,
+table[role="grid"] th {
+    padding: 0.75rem;
+}
+
+/* Links con indicador visual además de color */
+a:not(.btn) {
+    text-decoration: underline;
+}
+
+a:not(.btn):hover {
+    text-decoration: none;
+}
+
+/* Animaciones reducidas para usuarios que lo prefieren */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Alto contraste */
+@media (prefers-contrast: high) {
+    * {
+        border-color: currentColor !important;
+    }
+    
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
